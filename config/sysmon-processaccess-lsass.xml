@@ -1,0 +1,18 @@
+<!--
+ Extrait de ma config Sysmon (base SwiftOnSecurity : github.com/SwiftOnSecurity/sysmon-config).
+  J'ai activé la journalisation des accès à LSASS (Event 10 / ProcessAccess),
+  vide par défaut, pour détecter le vol d'identifiants (T1003.001).
+
+  Piège : activer un nouveau type d'event ne se fait pas à chaud — après
+  "Sysmon64.exe -c sysmonconfig.xml", il faut REBOOTER pour que l'Event 10 sorte.
+-->
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    <RuleGroup name="" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <!-- surveille accès ciblant lsass -->
+        <TargetImage condition="image">lsass.exe</TargetImage>
+      </ProcessAccess>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,30 @@
+# === Secrets & loot : ne JAMAIS committer ===
+*.dmp
+*.DMP
+*.hashes
+*.kirbi
+*.ccache
+*.ntds
+loot/
+secrets*
+*.pem
+*.key
+*.pfx
+*.ovpn
+.env
+
+# === Dumps / exports volumineux ===
+*.pcap
+*.cap
+*.evtx
+
+# === OS ===
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# === Éditeurs / IDE ===
+.vscode/
+.idea/
+*.swp
+*~
